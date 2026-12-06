@@ -57,15 +57,13 @@ To keep my testing organized, I followed a standard four-stage penetration-testi
 
 ## 5. Step-by-Step Walkthrough
 
-### Step 1: Deploying the Machine
+### Step 1 — Deploying the Machine
 
 I started both the vulnerable lab machine and TryHackMe's browser-based AttackBox, which comes pre-loaded with the scanning and exploitation tools needed. After deploying the target, I waited about 4–5 minutes to let all background services finish booting before scanning.
 
 ![Deploy the machine and AttackBox](images/step1-deploy.png)
 
----
-
-### Step 2: Reconnaissance with Nmap
+### Step 2 — Reconnaissance with Nmap
 
 With the machine up, I ran a service-version scan to see which ports were open and what was listening:
 
@@ -88,9 +86,7 @@ nmap -sV 10.48.139.12
 
 **Interpretation:** The SSH and Apache banners showed the host is Ubuntu Linux. The key detail was that Apache was running on **port 3333**, not the usual port 80 — easy to miss, and the web app turned out to be the main way into the system.
 
----
-
-### Step 3: Directory Enumeration with Gobuster
+### Step 3 — Directory Enumeration with Gobuster
 
 With a web server confirmed on port 3333, I looked for hidden directories not linked on the main page:
 
@@ -104,9 +100,7 @@ gobuster dir -u http://10.48.139.12:3333 -w /usr/share/wordlists/dirbuster/direc
 
 ![Internal upload form](images/step3-upload-form.png)
 
----
-
-### Step 4: Compromising the Webserver
+### Step 4 — Compromising the Webserver
 
 First I had to find which file extensions the form accepted. Standard `.php` was blocked, so I tested common PHP alternatives (`.php`, `.php3`, `.php4`, `.php5`, `.phtml`) and confirmed that **`.phtml` bypassed the filter**.
 
@@ -136,9 +130,7 @@ cat /home/bill/user.txt
 - **Webserver user:** `bill`
 - **User flag:** `8bd7992fbe8a6ad22a63361004cfcedb`
 
----
-
-### Step 5: Privilege Escalation
+### Step 5 — Privilege Escalation
 
 As www-data I had limited permissions, so I searched for root-owned binaries with the **SUID bit** set (these run with the owner's privileges):
 
@@ -190,19 +182,32 @@ cat /tmp/flag.txt
 
 All room tasks were answered and marked correct on TryHackMe.
 
-**Task 1 — Deploy the machine**
+### Task 1 — Deploy the Machine
+
 ![Task 1 answers](images/task1-answers.png)
 
-**Task 2 — Reconnaissance** (6 open ports, Squid 4.10, Ubuntu, port 3333, `-v` verbose)
+### Task 2 — Reconnaissance
+
+Six open ports, Squid 4.10, Ubuntu, web server on port 3333, `-v` for verbose mode.
+
 ![Task 2 answers](images/task2-answers.png)
 
-**Task 3 — Locating directories** (`/internal/`)
+### Task 3 — Locating Directories
+
+The upload form page is at `/internal/`.
+
 ![Task 3 answers](images/task3-answers.png)
 
-**Task 4 — Compromise the webserver** (`.php` blocked, `.phtml` allowed, user bill, user flag)
+### Task 4 — Compromise the Webserver
+
+`.php` blocked, `.phtml` allowed, webserver user `bill`, and the user flag.
+
 ![Task 4 answers](images/task4-answers.png)
 
-**Task 5 — Privilege escalation** (`/bin/systemctl`, root flag)
+### Task 5 — Privilege Escalation
+
+Unusual SUID binary `/bin/systemctl`, and the root flag.
+
 ![Task 5 answers](images/task5-answers.png)
 
 ---
@@ -229,3 +234,4 @@ The biggest lesson for me was that no single flaw here was catastrophic on its o
 2. GTFOBins — systemctl (SUID privilege escalation): https://gtfobins.github.io/gtfobins/systemctl/
 3. Nmap Reference Guide: https://nmap.org/book/man.html
 4. Tools used: Nmap, Gobuster, Netcat, Linux `find` (SUID enumeration), systemctl.
+5. 
