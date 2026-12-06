@@ -234,4 +234,3 @@ The biggest lesson for me was that no single flaw here was catastrophic on its o
 2. GTFOBins — systemctl (SUID privilege escalation): https://gtfobins.github.io/gtfobins/systemctl/
 3. Nmap Reference Guide: https://nmap.org/book/man.html
 4. Tools used: Nmap, Gobuster, Netcat, Linux `find` (SUID enumeration), systemctl.
-5. 
